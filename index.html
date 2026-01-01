@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debra's 2026 Life Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; color: #333; margin:0; padding:0; }
+    header { background: #ff6f61; color: white; text-align: center; padding: 2rem 1rem; }
+    header h1 { font-size: 2.5rem; margin-bottom:0.5rem; }
+    header p { font-size: 1.2rem; }
+    nav { background: #ff8c75; display: flex; justify-content: center; gap: 2rem; padding:1rem 0; flex-wrap: wrap;}
+    nav a { color: white; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+    nav a:hover { color: #ffe0dc; }
+    section { padding: 2rem 1rem; max-width: 900px; margin:auto; }
+    section h2 { color: #ff6f61; margin-bottom: 1rem; border-bottom: 2px solid #ff6f61; display:inline-block; padding-bottom:0.3rem; }
+    ul { list-style: none; padding-left:0; }
+    li { margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem; }
+    footer { background:#ff8c75; color:white; text-align:center; padding:1rem; margin-top:2rem; }
+
+    /* Mood Tracker */
+    .mood-container { display:flex; gap:0.5rem; margin-top:1rem; }
+    .mood-container button { padding:0.5rem 1rem; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .mood-container button:hover { opacity:0.8; }
+    #mood-display { margin-top:1rem; font-weight:bold; }
+
+    /* Lock screen affirmation */
+    #affirmation { background: #ffe0dc; color: #ff6f61; padding:1rem; border-radius:8px; text-align:center; margin-bottom:1rem; font-weight:bold; }
+
+    @media (max-width:600px) { header h1 { font-size:2rem; } nav { flex-direction:column; gap:1rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Debra's 2026 Life Hub</h1>
+    <p>Your personal space to grow, track, and shine ✨</p>
+  </header>
+
+  <nav>
+    <a href="#growth">Personal Growth</a>
+    <a href="#health">Health & Wellness</a>
+    <a href="#career">Career & Skills</a>
+    <a href="#relationships">Relationships</a>
+    <a href="#finance">Finance</a>
+    <a href="#fun">Fun & Creativity</a>
+  </nav>
+
+  <section>
+    <div id="affirmation">✨ Your daily affirmation: Believe in your magic today! ✨</div>
+  </section>
+
+  <section id="growth">
+    <h2>Personal Growth</h2>
+    <ul>
+      <li><input type="checkbox"> Daily affirmations & gratitude reflections</li>
+      <li><input type="checkbox"> Journaling & mindfulness practice</li>
+      <li><input type="checkbox"> Read 1–2 books per month</li>
+      <li><input type="checkbox"> Track moods and energy</li>
+    </ul>
+  </section>
+
+  <section id="health">
+    <h2>Health & Wellness</h2>
+    <ul>
+      <li><input type="checkbox"> Regular exercise (cardio, strength, flexibility)</li>
+      <li><input type="checkbox"> Balanced meals & hydration</li>
+      <li><input type="checkbox"> Mental health check-ins</li>
+      <li><input type="checkbox"> Consistent sleep schedule</li>
+    </ul>
+  </section>
+
+  <section id="career">
+    <h2>Career & Skills</h2>
+    <ul>
+      <li><input type="checkbox"> Develop key skills for growth</li>
+      <li><input type="checkbox"> Set quarterly goals for projects</li>
+      <li><input type="checkbox"> Seek mentorship & networking opportunities</li>
+      <li><input type="checkbox"> Track achievements</li>
+    </ul>
+  </section>
+
+  <section id="relationships">
+    <h2>Relationships & Connections</h2>
+    <ul>
+      <li><input type="checkbox"> Quality time with family & friends</li>
+      <li><input type="checkbox"> Strengthen communication skills</li>
+      <li><input type="checkbox"> Expand social circle positively</li>
+      <li><input type="checkbox"> Practice empathy and active listening</li>
+    </ul>
+  </section>
+
+  <section id="finance">
+    <h2>Finance Goals</h2>
+    <ul>
+      <li><input type="checkbox"> Monthly budget & expense tracking</li>
+      <li><input type="checkbox"> Build/grow emergency fund</li>
+      <li><input type="checkbox"> Learn about investments & wealth-building</li>
+      <li><input type="checkbox"> Quarterly review & adjustments</li>
+    </ul>
+  </section>
+
+  <section id="fun">
+    <h2>Fun & Creativity</h2>
+    <ul>
+      <li><input type="checkbox"> Explore hobbies & creative outlets</li>
+      <li><input type="checkbox"> Travel & new experiences</li>
+      <li><input type="checkbox"> Fun days without pressure</li>
+      <li><input type="checkbox"> Document adventures (photos, journaling)</li>
+    </ul>
+  </section>
+
+  <section id="mood">
+    <h2>Mood Tracker 🌈</h2>
+    <p>Click your mood for today (1 = low, 5 = amazing):</p>
+    <div class="mood-container">
+      <button style="background:#ff6f61;" onclick="setMood(1)">1</button>
+      <button style="background:#ff8c75;" onclick="setMood(2)">2</button>
+      <button style="background:#ffb4a2;" onclick="setMood(3)">3</button>
+      <button style="background:#ffdad4;" onclick="setMood(4)">4</button>
+      <button style="background:#ffe0dc;" onclick="setMood(5)">5</button>
+    </div>
+    <div id="mood-display">Your mood: -</div>
+  </section>
+
+  <footer>
+    <p>© 2026 Debra's Life Hub | Keep shining, boo ✨</p>
+  </footer>
+
+  <script>
+    // Mood Tracker
+    function setMood(value){
+      document.getElementById('mood-display').innerText = "Your mood: " + value + "/5 🌟";
+    }
+
+    // Daily Affirmation Randomizer
+    const affirmations = [
+      "Believe in your magic today!",
+      "You are capable of amazing things!",
+      "Every small step counts!",
+      "Radiate positivity & love!",
+      "Keep shining, your light matters!"
+    ];
+
+    function randomAffirmation(){
+      const index = Math.floor(Math.random() * affirmations.length);
+      document.getElementById('affirmation').innerText = "✨ Your daily affirmation: " + affirmations[index] + " ✨";
+    }
+
+    // Change affirmation on load
+    window.onload = randomAffirmation;
+  </script>
+</body>
+</html>
